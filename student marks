@@ -1,0 +1,49 @@
+1️⃣ Tables creation
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100),
+    Department VARCHAR(50)
+);
+
+CREATE TABLE Marks (
+    MarksID INT PRIMARY KEY,
+    StudentID INT,
+    Subject VARCHAR(50),
+    Marks INT CHECK (Marks BETWEEN 0 AND 100),
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID)
+);
+
+2️⃣ Insert 3 rows of data
+INSERT INTO Students (StudentID, StudentName, Department) VALUES
+(1, 'Alice', 'CS'),
+(2, 'Bob', 'EE'),
+(3, 'Charlie', 'ME');
+
+INSERT INTO Marks (MarksID, StudentID, Subject, Marks) VALUES
+(1, 1, 'Math', 75),
+(2, 2, 'Physics', 65),
+(3, 3, 'Chemistry', 50);
+
+3️⃣ Create the view ScoreHigh (marks > 60)
+CREATE VIEW ScoreHigh AS
+SELECT 
+    s.StudentID,
+    s.StudentName,
+    s.Department,
+    m.Subject,
+    m.Marks
+FROM 
+    Students s
+JOIN 
+    Marks m ON s.StudentID = m.StudentID
+WHERE 
+    m.Marks > 60;
+
+4️⃣ Average marks by department
+SELECT 
+    Department,
+    AVG(Marks) AS AvgMarks
+FROM 
+    ScoreHigh
+GROUP BY 
+    Department;
